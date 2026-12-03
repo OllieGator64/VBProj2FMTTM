@@ -1,5 +1,4 @@
 ﻿Imports System.Data.SQLite
-Imports SourceGear.sqlite3
 Public Class frmShowCustomerFlights
     Dim intCustomerID As Integer ' A class variable
     Public Sub New(ByVal intReceivedValue As Integer)
@@ -8,7 +7,7 @@ Public Class frmShowCustomerFlights
     End Sub
 
     Private Sub frmShowCustomerFlights_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim connectionString As String = "Data Source=flyme2themoon.db;Version=3;"
+
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
             Dim strQuery As String =

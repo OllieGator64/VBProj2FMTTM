@@ -1,6 +1,5 @@
 ﻿Imports System.Data.SQLite
 Imports System.IO
-Imports SourceGear.sqlite3
 Public Class frmAddCustomerFlight
     Dim intCustomerID As Integer ' A class variable
     Public Sub New(ByVal intReceivedValue As Integer)
@@ -9,11 +8,6 @@ Public Class frmAddCustomerFlight
     End Sub
 
     Private Sub frmAddCustomerFlight_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim databasePath As String = Path.GetFullPath(Path.Combine(Application.StartupPath, "..\..\..\flyme2themoon.db"))
-
-        Dim connectionString As String =
-    "Data Source=" & databasePath & ";Version=3;"
-
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
             Dim strQuery As String = "SELECT intFlightID, strFlightNumber FROM TFlights"
@@ -27,5 +21,33 @@ Public Class frmAddCustomerFlight
                 cboFlights.ValueMember = "intFlightID"
             End Using
         End Using
+    End Sub
+
+    Private Sub btnSubmit_Click(sender As Object, e As EventArgs)
+        Dim intNextPrimaryKey As Integer
+        Dim intFlightID As Integer
+        Dim strSeat As String
+
+        intFlightID = cboFlights.SelectedValue
+        strSeat = txtSeat.Text
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "SELECT MAX(intFlightPassengerID) + 1 FROM TFlightPassengers"
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intNextPrimaryKey = reader.GetInt32(0)
+                End Using
+            End Using
+
+            Dim strInsertQuery As String =
+           $"INSERT INTO TFlightPassengers VALUES ({intNextPrimaryKey}, {intFlightID}, {intCustomerID}, '{strSeat}')"
+            Using command As New SQLiteCommand(strInsertQuery, conn)
+                command.ExecuteNonQuery()
+            End Using
+
+        End Using
+
     End Sub
 End Class

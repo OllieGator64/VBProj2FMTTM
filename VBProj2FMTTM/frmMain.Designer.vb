@@ -74,7 +74,7 @@ Partial Class frmMain
         Me.btnStatistics.Text = "Statistics"
         Me.btnStatistics.UseVisualStyleBackColor = True
         '
-        'Form1
+        'frmMain
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -84,7 +84,7 @@ Partial Class frmMain
         Me.Controls.Add(Me.btnAttendants)
         Me.Controls.Add(Me.btnPilots)
         Me.Controls.Add(Me.btnCustomer)
-        Me.Name = "Form1"
+        Me.Name = "frmMain"
         Me.Text = "Form1"
         Me.ResumeLayout(False)
 

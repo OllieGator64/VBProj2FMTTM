@@ -1,5 +1,4 @@
 ﻿Imports System.Data.SQLite
-Imports SourceGear.sqlite3
 Public Class frmAttendantMainMenu
     Dim intAttendantID As Integer ' A class variable
     Public Sub New(ByVal intReceivedValue As Integer)

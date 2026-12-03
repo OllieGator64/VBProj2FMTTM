@@ -1,9 +1,8 @@
 ﻿Imports System.Data.SQLite
-Imports SourceGear.sqlite3
 Public Class frmCustomerSelect
 
     Private Sub frmCustomerSelect_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim connectionString As String = "Data Source=flyme2themoon.db;Version=3;"
+
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
             Dim strQuery As String = "SELECT strLastName FROM TPassengers"

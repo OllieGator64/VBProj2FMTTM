@@ -1,6 +1,5 @@
 ﻿Imports System.Data.SQLite
 Imports System.IO
-Imports SourceGear.sqlite3
 Public Class frmUpdateCustomer
     Dim CustomerID As Integer ' A class variable
     Public Sub New(ByVal intReceivedValue As Integer)
@@ -9,10 +8,6 @@ Public Class frmUpdateCustomer
     End Sub
 
     Private Sub frmUpdateCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim databasePath As String = Path.GetFullPath(Path.Combine(Application.StartupPath, "..\..\..\flyme2themoon.db"))
-        Dim connectionString As String =
-    "Data Source=" & databasePath & ";Version=3;"
-
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
             Dim strQuery As String = "SELECT intStateID, strState FROM TStates"
@@ -61,8 +56,7 @@ Public Class frmUpdateCustomer
             intStateID = {intStateID}
             WHERE intPassengerID = {intPassengerID}"
 
-        Dim databasePath As String = Path.GetFullPath(Path.Combine(Application.StartupPath, "..\..\..\flyme2themoon.db"))
-        Dim connectionString As String = "Data Source=" & databasePath & ";Version=3;"
+
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
             Using command As New SQLiteCommand(strUpdateQuery, conn)

@@ -1,5 +1,4 @@
 ﻿Imports System.Data.SQLite
-Imports SourceGear.sqlite3
 
 Public Class frmMain
     Private Sub btnCustomer_Click(sender As Object, e As EventArgs) Handles btnCustomer.Click
@@ -17,8 +16,14 @@ Public Class frmMain
         frmAttendantSelectDisplay.ShowDialog()
     End Sub
 
+    Private Sub btnAdministration_Click(sender As Object, e As EventArgs) Handles btnAdministration.Click
+        Dim frmAdminMainMenuDisplay As New frmAdminMainMenu
+        frmAdminMainMenuDisplay.ShowDialog()
+    End Sub
+
     Private Sub btnStatistics_Click(sender As Object, e As EventArgs) Handles btnStatistics.Click
         Dim frmStatisticsDisplay As New frmStatistics
         frmStatisticsDisplay.ShowDialog()
     End Sub
+
 End Class
