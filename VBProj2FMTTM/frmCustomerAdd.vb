@@ -27,6 +27,8 @@ Public Class frmCustomerAdd
         Dim strPhone As String
         Dim strEmail As String
         Dim intStateID As Integer
+        Dim strLoginID As String
+        Dim strPassword As String
 
         strFirstName = txtFirstName.Text
         strLastName = txtLastName.Text
@@ -36,6 +38,8 @@ Public Class frmCustomerAdd
         strPhone = txtPhone.Text
         strEmail = txtEmail.Text
         intStateID = cboState.SelectedValue
+        strLoginID = txtUserID.Text
+        strPassword = txtPassword.Text
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
@@ -48,7 +52,7 @@ Public Class frmCustomerAdd
             End Using
 
             Dim strInsertQuery As String =
-            $"INSERT INTO TPassengers VALUES ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strAddress}', '{strCity}', {intStateID},  '{strZip}', '{strPhone}', '{strEmail}')"
+            $"INSERT INTO TPassengers VALUES ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strAddress}', '{strCity}', {intStateID},  '{strZip}', '{strPhone}', '{strEmail}', '{strLoginID}', '{strPassword}')"
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using

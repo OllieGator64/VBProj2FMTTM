@@ -33,6 +33,10 @@ Partial Class frmUpdateAttendant
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
+        Me.txtPassword = New System.Windows.Forms.TextBox()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.txtUserID = New System.Windows.Forms.TextBox()
+        Me.Label10 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'txtDateofTermination
@@ -44,7 +48,7 @@ Partial Class frmUpdateAttendant
         '
         'btnSubmit
         '
-        Me.btnSubmit.Location = New System.Drawing.Point(15, 146)
+        Me.btnSubmit.Location = New System.Drawing.Point(15, 202)
         Me.btnSubmit.Name = "btnSubmit"
         Me.btnSubmit.Size = New System.Drawing.Size(265, 86)
         Me.btnSubmit.TabIndex = 113
@@ -124,11 +128,47 @@ Partial Class frmUpdateAttendant
         Me.Label9.TabIndex = 101
         Me.Label9.Text = "First Name:"
         '
+        'txtPassword
+        '
+        Me.txtPassword.Location = New System.Drawing.Point(157, 174)
+        Me.txtPassword.Name = "txtPassword"
+        Me.txtPassword.Size = New System.Drawing.Size(121, 22)
+        Me.txtPassword.TabIndex = 118
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Location = New System.Drawing.Point(12, 177)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(70, 16)
+        Me.Label8.TabIndex = 117
+        Me.Label8.Text = "Password:"
+        '
+        'txtUserID
+        '
+        Me.txtUserID.Location = New System.Drawing.Point(157, 146)
+        Me.txtUserID.Name = "txtUserID"
+        Me.txtUserID.Size = New System.Drawing.Size(121, 22)
+        Me.txtUserID.TabIndex = 116
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Location = New System.Drawing.Point(12, 149)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(79, 16)
+        Me.Label10.TabIndex = 115
+        Me.Label10.Text = "AttendantID:"
+        '
         'frmUpdateAttendant
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(290, 243)
+        Me.ClientSize = New System.Drawing.Size(290, 295)
+        Me.Controls.Add(Me.txtPassword)
+        Me.Controls.Add(Me.Label8)
+        Me.Controls.Add(Me.txtUserID)
+        Me.Controls.Add(Me.Label10)
         Me.Controls.Add(Me.txtDateofTermination)
         Me.Controls.Add(Me.btnSubmit)
         Me.Controls.Add(Me.txtDateOfHire)
@@ -157,4 +197,8 @@ Partial Class frmUpdateAttendant
     Friend WithEvents Label3 As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents Label9 As Label
+    Friend WithEvents txtPassword As TextBox
+    Friend WithEvents Label8 As Label
+    Friend WithEvents txtUserID As TextBox
+    Friend WithEvents Label10 As Label
 End Class

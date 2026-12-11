@@ -33,6 +33,8 @@ Public Class frmUpdateCustomer
         Dim strEmail As String
         Dim intStateID As Integer
         Dim intPassengerID As Integer
+        Dim strLoginID As String
+        Dim strPassword As String
 
         strFirstName = txtFirstName.Text
         strLastName = txtLastName.Text
@@ -42,6 +44,8 @@ Public Class frmUpdateCustomer
         strPhone = txtPhone.Text
         strEmail = txtEmail.Text
         intStateID = cboState.SelectedValue
+        strLoginID = txtUserID.Text
+        strPassword = txtPassword.Text
         intPassengerID = CustomerID
 
         Dim strUpdateQuery As String =
@@ -53,7 +57,9 @@ Public Class frmUpdateCustomer
             strZip = '{strZip}',
             strPhoneNumber = '{strPhone}',
             strEmail = '{strEmail}',
-            intStateID = {intStateID}
+            intStateID = {intStateID},
+            strLoginID = '{strLoginID}',
+            strPassword = '{strPassword}',
             WHERE intPassengerID = {intPassengerID}"
 
 

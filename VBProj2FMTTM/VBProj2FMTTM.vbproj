@@ -160,6 +160,18 @@
     <Compile Include="frmCustomerSelect.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmDEBUGStaffMainMenu.Designer.vb">
+      <DependentUpon>frmDEBUGStaffMainMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDEBUGStaffMainMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEmployeeLogin.Designer.vb">
+      <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEmployeeLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmMain.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -177,6 +189,12 @@
       <DependentUpon>frmManagePilots.vb</DependentUpon>
     </Compile>
     <Compile Include="frmManagePilots.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPassengerLogin.Designer.vb">
+      <DependentUpon>frmPassengerLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPassengerLogin.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmPilotMainMenu.Designer.vb">
@@ -284,6 +302,12 @@
     <EmbeddedResource Include="frmCustomerSelect.resx">
       <DependentUpon>frmCustomerSelect.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmDEBUGStaffMainMenu.resx">
+      <DependentUpon>frmDEBUGStaffMainMenu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEmployeeLogin.resx">
+      <DependentUpon>frmEmployeeLogin.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.vb</DependentUpon>
     </EmbeddedResource>
@@ -292,6 +316,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmManagePilots.resx">
       <DependentUpon>frmManagePilots.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPassengerLogin.resx">
+      <DependentUpon>frmPassengerLogin.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmPilotMainMenu.resx">
       <DependentUpon>frmPilotMainMenu.vb</DependentUpon>
