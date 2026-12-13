@@ -19,6 +19,7 @@ Public Class frmAddPilots
 
     Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
         Dim intNextPrimaryKey As Integer
+        Dim intPilotStaffID As Integer
         Dim strFirstName As String
         Dim strLastName As String
         Dim strEmployeeID As Integer
@@ -26,7 +27,8 @@ Public Class frmAddPilots
         Dim strTerminationDate As String
         Dim strLicenseDate As String
         Dim intPilotRole As Integer
-
+        Dim strUserID As String
+        Dim strPass As String
 
         strFirstName = txtFirstName.Text
         strLastName = txtLastName.Text
@@ -35,6 +37,8 @@ Public Class frmAddPilots
         strTerminationDate = txtDateofTermination.Text
         strLicenseDate = txtDateofLicense.Text
         intPilotRole = cboRole.SelectedValue
+        strUserID = txtUserID.Text
+        strPass = txtPassword.Text
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
@@ -48,6 +52,23 @@ Public Class frmAddPilots
 
             Dim strInsertQuery As String =
             $"INSERT INTO TPilots VALUES ({intNextPrimaryKey}, '{strFirstName}', '{strLastName}', '{strEmployeeID}', '{strHireDate}', '{strTerminationDate}',  '{strLicenseDate}', {intPilotRole})"
+            Using command As New SQLiteCommand(strInsertQuery, conn)
+                command.ExecuteNonQuery()
+            End Using
+        End Using
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "SELECT MAX(intStaffID) + 1 FROM TStaff"
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intPilotStaffID = reader.GetInt32(0)
+                End Using
+            End Using
+
+            Dim strInsertQuery As String =
+            $"INSERT INTO TStaff VALUES ({intPilotStaffID}, '{strUserID}', '{strPass}', 'Pilot', {intNextPrimaryKey})"
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
