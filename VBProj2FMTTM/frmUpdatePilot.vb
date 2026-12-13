@@ -62,5 +62,27 @@ Public Class frmUpdatePilot
 
         End Using
 
+        Dim strPilotUser As String
+        Dim strPass As String
+
+        strPilotUser = txtUserID.Text
+        strPass = txtPassword.Text
+
+        Dim strStaffUpdateQuery As String =
+            $"UPDATE TStaff
+            SET strLoginID = '{strPilotUser}',
+            strPassword = '{strPass}'
+            WHERE intEmployeeID = {intPilotsID},
+            strEmployeeRole = 'Pilot'"
+
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Using command As New SQLiteCommand(strStaffUpdateQuery, conn)
+                command.ExecuteNonQuery()
+            End Using
+
+        End Using
+
     End Sub
 End Class
