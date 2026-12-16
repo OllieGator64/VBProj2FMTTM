@@ -27,9 +27,28 @@ Public Class frmAddCustomerFlight
         Dim intNextPrimaryKey As Integer
         Dim intFlightID As Integer
         Dim strSeat As String
+        Dim dblFullPrice As Double
 
         intFlightID = cboFlights.SelectedValue
         strSeat = txtSeat.Text
+        dblFullPrice = 250.0
+
+        Dim strMIA As String =
+            $"SELECT *
+            FROM  TFlightPassengers as TFP JOIN TFlights as TF
+            WHERE TF.intToAirportID = 2"
+
+        Dim strAirbus As String =
+            $"SELECT *
+            FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
+            WHERE TP.intPlaneTypeID = 1"
+
+        Dim strBoeing As String =
+            $"SELECT *
+            FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
+            WHERE TP.intPlaneTypeID = 2"
+
+
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
@@ -42,7 +61,7 @@ Public Class frmAddCustomerFlight
             End Using
 
             Dim strInsertQuery As String =
-           $"INSERT INTO TFlightPassengers VALUES ({intNextPrimaryKey}, {intFlightID}, {intCustomerID}, '{strSeat}')"
+           $"INSERT INTO TFlightPassengers VALUES ({intNextPrimaryKey}, {intFlightID}, {intCustomerID}, '{strSeat}', {dblFullPrice})"
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
@@ -50,4 +69,13 @@ Public Class frmAddCustomerFlight
         End Using
 
     End Sub
+
+    Private Sub cboFlights_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboFlights.SelectedIndexChanged
+        radReserved.Enabled = True
+        radDesign.Enabled = True
+        rad65.Enabled = True
+        rad565.Enabled = True
+        rad5.Enabled = True
+    End Sub
+
 End Class
