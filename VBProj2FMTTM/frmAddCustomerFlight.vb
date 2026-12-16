@@ -28,10 +28,25 @@ Public Class frmAddCustomerFlight
         Dim intFlightID As Integer
         Dim strSeat As String
         Dim dblFullPrice As Double
+        Dim dblpercent As Double
 
         intFlightID = cboFlights.SelectedValue
         strSeat = txtSeat.Text
         dblFullPrice = 250.0
+
+
+        If radReserved.Checked Then
+            dblFullPrice += 125
+        End If
+
+        If rad65.Checked Then
+            dblpercent = dblFullPrice * 0.2
+            dblFullPrice -= dblpercent
+        ElseIf rad5.Checked Then
+            dblpercent = dblFullPrice * 0.65
+            dblFullPrice -= dblpercent
+        End If
+
 
         Dim strMIA As String =
             $"SELECT *
