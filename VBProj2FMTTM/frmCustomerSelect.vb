@@ -5,16 +5,18 @@ Public Class frmCustomerSelect
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
-            Dim strQuery As String = "SELECT strLastName FROM TPassengers"
+            Dim strQuery As String = "SELECT intPassengerID, strLastName FROM TPassengers"
             Using command As New SQLiteCommand(strQuery, conn)
-                Using reader As SQLiteDataReader = command.ExecuteReader()
-                    While reader.Read()
-                        Dim strLastName As String = reader.GetString(0)
-                        cboCustomer.Items.Add(strLastName)
-                    End While
-                End Using
+                Dim adapter As New SQLiteDataAdapter(command)
+                Dim dataTable As New DataTable()
+                adapter.Fill(dataTable)
+
+                cboCustomer.DataSource = dataTable
+                cboCustomer.DisplayMember = "strLastName"
+                cboCustomer.ValueMember = "intPassengerID"
             End Using
         End Using
+
     End Sub
     Private Sub btnAddCustomer_Click(sender As Object, e As EventArgs) Handles btnAddCustomer.Click
         Dim frmAddCustomerDisplay As New frmCustomerAdd
@@ -23,6 +25,7 @@ Public Class frmCustomerSelect
 
     Private Sub btnSelect_Click(sender As Object, e As EventArgs) Handles btnSelect.Click
         Dim frmCustomerMainMenuDisplay As New frmCustomerMainMenu(cboCustomer.SelectedValue)
+        'Console.WriteLine(cboCustomer.SelectedValue)
         frmCustomerMainMenuDisplay.ShowDialog()
     End Sub
 

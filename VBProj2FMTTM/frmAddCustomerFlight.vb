@@ -1,5 +1,4 @@
 ﻿Imports System.Data.SQLite
-Imports System.Data.SqlTypes
 Imports System.IO
 Public Class frmAddCustomerFlight
     Dim intCustomerID As Integer ' A class variable
@@ -24,7 +23,7 @@ Public Class frmAddCustomerFlight
         End Using
     End Sub
 
-    Private Sub btnSubmit_Click(sender As Object, e As EventArgs)
+    Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
         Dim intNextPrimaryKey As Integer
         Dim intFlightID As Integer
         Dim strSeat As String
@@ -41,7 +40,7 @@ Public Class frmAddCustomerFlight
             FROM TFlights
             WHERE intMilesFlown >= 750"
 
-        Dim intTotalMiles As Integer = Convert.ToInt32(strTotalMiles)
+        'Dim intTotalMiles As Integer = Convert.ToInt32(strTotalMiles)
 
         Dim strFlightAmount As String =
                 $"Select COUNT(*)
@@ -49,7 +48,7 @@ Public Class frmAddCustomerFlight
                 FROM TFlightPassengers
                 intFlightID = " & intFlightID
 
-        Dim intFlightAmount As Integer = Convert.ToInt32(strFlightAmount)
+        'Dim intFlightAmount As Integer = Convert.ToInt32(strFlightAmount)
 
         Dim strMIA As String =
             $"SELECT *
@@ -71,23 +70,23 @@ Public Class frmAddCustomerFlight
             FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
             WHERE TP.intPlaneTypeID = 2"
 
-        Dim strFlightCount As String =
-            $"Select COUNT(*)
-            AS intPassengerID
-            from TFlightPassengers
-            Where intpassengerid = " & intCustomerID
+        'Dim strFlightCount As String =
+        '$"Select COUNT(*)
+        'AS intPassengerID
+        'from TFlightPassengers
+        'Where intpassengerid = " & intCustomerID
 
-        Dim intFlightCount As Integer = Convert.ToInt32(strFlightCount)
+        'Dim intFlightCount As Integer = Convert.ToInt32(strFlightCount)
 
-        If intTotalMiles >= 750 Then
-            dblFullPrice += 50
-        End If
+        'If intTotalMiles >= 750 Then
+        'dblFullPrice = dblFullPrice + 50
+        'End If
 
-        If intFlightAmount >= 8 Then
-            dblFullPrice += 100
-        ElseIf intFlightAmount <= 4 Then
-            dblFullPrice -= 50
-        End If
+        'If intFlightAmount >= 8 Then
+        'dblFullPrice += 100
+        'ElseIf intFlightAmount <= 4 Then
+        'dblFullPrice -= 50
+        'End If
 
 
         If radReserved.Checked Then
@@ -104,13 +103,13 @@ Public Class frmAddCustomerFlight
             dblFullPrice = dblFullPrice
         End If
 
-        If intFlightCount >= 10 Then
-            dblpercent = dblFullPrice * 0.2
-            dblFullPrice -= dblpercent
-        ElseIf intFlightCount >= 5 Then
-            dblpercent = dblFullPrice * 0.1
-            dblFullPrice -= dblpercent
-        End If
+        'If intFlightCount >= 10 Then
+        '    dblpercent = dblFullPrice * 0.2
+        '    dblFullPrice -= dblpercent
+        'ElseIf intFlightCount >= 5 Then
+        '    dblpercent = dblFullPrice * 0.1
+        '    dblFullPrice -= dblpercent
+        'End If
 
 
         Using conn As New SQLiteConnection(connectionString)
@@ -124,7 +123,7 @@ Public Class frmAddCustomerFlight
             End Using
 
             Dim strInsertQuery As String =
-           $"INSERT INTO TFlightPassengers VALUES ({intNextPrimaryKey}, {intFlightID}, {intCustomerID}, '{strSeat}', {dblFullPrice})"
+            $"INSERT INTO TFlightPassengers VALUES ({intNextPrimaryKey}, {intFlightID}, {intCustomerID}, '{strSeat}', {dblFullPrice})"
             Using command As New SQLiteCommand(strInsertQuery, conn)
                 command.ExecuteNonQuery()
             End Using
@@ -140,5 +139,4 @@ Public Class frmAddCustomerFlight
         rad565.Enabled = True
         rad5.Enabled = True
     End Sub
-
 End Class
