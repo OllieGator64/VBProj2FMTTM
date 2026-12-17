@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.Data.SqlTypes
 Imports System.IO
 Public Class frmAddCustomerFlight
     Dim intCustomerID As Integer ' A class variable
@@ -35,19 +36,12 @@ Public Class frmAddCustomerFlight
         dblFullPrice = 250.0
 
 
-        If radReserved.Checked Then
-            dblFullPrice += 125
-        End If
+        Dim strTotalMiles As String =
+            $"SELECT *
+            FROM TFlights
+            WHERE intMilesFlown >= 750"
 
-        If rad65.Checked Then
-            dblpercent = dblFullPrice * 0.2
-            dblFullPrice -= dblpercent
-        ElseIf rad5.Checked Then
-            dblpercent = dblFullPrice * 0.65
-            dblFullPrice -= dblpercent
-        ElseIf rad565.Checked Then
-            dblFullPrice = dblFullPrice
-        End If
+        Dim intTotalMiles As Integer = Convert.ToInt32(strTotalMiles)
 
         Dim strFlightAmount As String =
                 $"Select COUNT(*)
@@ -55,29 +49,17 @@ Public Class frmAddCustomerFlight
                 FROM TFlightPassengers
                 intFlightID = " & intFlightID
 
-        Dim strLessthanFlight As String =
-                $"Select COUNT(*)
-                AS intFlightID
-                FROM TFlightPassengers
-                intFlightID = " & intFlightID & "HAVING COUNT(intPassengerID) <= 4"
-
-        Dim strGreaterthanFlight As String =
-                $"Select COUNT(*)
-                AS intFlightID
-                FROM TFlightPassengers
-                intFlightID = " & intFlightID & "HAVING COUNT(intPassengerID) >= 8"
-
-
-        Dim TotalMiles As String =
-            $"SELECT *
-            FROM TFlights
-            WHERE intMilesFlown >= 750"
-
+        Dim intFlightAmount As Integer = Convert.ToInt32(strFlightAmount)
 
         Dim strMIA As String =
             $"SELECT *
             FROM  TFlightPassengers as TFP JOIN TFlights as TF
             WHERE TF.intToAirportID = 2"
+
+        Dim strPlaneType As String =
+            $"SELECT *
+            FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
+            WHERE TF.IntFlightID = " & intFlightID
 
         Dim strAirbus As String =
             $"SELECT *
@@ -94,6 +76,42 @@ Public Class frmAddCustomerFlight
             AS intPassengerID
             from TFlightPassengers
             Where intpassengerid = " & intCustomerID
+
+        Dim intFlightCount As Integer = Convert.ToInt32(strFlightCount)
+
+        If intTotalMiles >= 750 Then
+            dblFullPrice += 50
+        End If
+
+        If intFlightAmount >= 8 Then
+            dblFullPrice += 100
+        ElseIf intFlightAmount <= 4 Then
+            dblFullPrice -= 50
+        End If
+
+
+        If radReserved.Checked Then
+            dblFullPrice += 125
+        End If
+
+        If rad65.Checked Then
+            dblpercent = dblFullPrice * 0.2
+            dblFullPrice -= dblpercent
+        ElseIf rad5.Checked Then
+            dblpercent = dblFullPrice * 0.65
+            dblFullPrice -= dblpercent
+        ElseIf rad565.Checked Then
+            dblFullPrice = dblFullPrice
+        End If
+
+        If intFlightCount >= 10 Then
+            dblpercent = dblFullPrice * 0.2
+            dblFullPrice -= dblpercent
+        ElseIf intFlightCount >= 5 Then
+            dblpercent = dblFullPrice * 0.1
+            dblFullPrice -= dblpercent
+        End If
+
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
