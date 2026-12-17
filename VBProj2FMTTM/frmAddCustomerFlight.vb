@@ -72,10 +72,37 @@ Public Class frmAddCustomerFlight
             FROM  TFlightPassengers as TFP JOIN TFlights as TF
             WHERE TF.intToAirportID = 2"
 
+        Dim intLand As Integer
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "SELECT TF.intToAirportID FROM TFlightPassengers as TFP JOIN TFlights as TF WHERE TF.intFlightID = " & intFlightID
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intLand = reader.GetInt32(0)
+                End Using
+            End Using
+        End Using
+
+
         Dim strPlaneType As String =
             $"SELECT *
             FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
             WHERE TF.IntFlightID = " & intFlightID
+
+        Dim intPlaneType
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "SELECT * FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP WHERE TF.IntFlightID = " & intFlightID
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intPlaneType = reader.GetInt32(0)
+                End Using
+            End Using
+        End Using
 
         Dim strAirbus As String =
             $"SELECT *
@@ -116,6 +143,15 @@ Public Class frmAddCustomerFlight
             dblFullPrice -= 50
         End If
 
+        If intPlaneType = -1 Then
+            dblFullPrice += 35
+        ElseIf intPlaneType = 2 Then
+            dblFullPrice -= 25
+        End If
+
+        If intLand = 2 Then
+            dblFullPrice += 15
+        End If
 
         If radReserved.Checked Then
             dblFullPrice += 125
