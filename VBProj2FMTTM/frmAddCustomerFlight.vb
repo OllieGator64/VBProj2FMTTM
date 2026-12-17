@@ -45,7 +45,33 @@ Public Class frmAddCustomerFlight
         ElseIf rad5.Checked Then
             dblpercent = dblFullPrice * 0.65
             dblFullPrice -= dblpercent
+        ElseIf rad565.Checked Then
+            dblFullPrice = dblFullPrice
         End If
+
+        Dim strFlightAmount As String =
+                $"Select COUNT(*)
+                AS intFlightID
+                FROM TFlightPassengers
+                intFlightID = " & intFlightID
+
+        Dim strLessthanFlight As String =
+                $"Select COUNT(*)
+                AS intFlightID
+                FROM TFlightPassengers
+                intFlightID = " & intFlightID & "HAVING COUNT(intPassengerID) <= 4"
+
+        Dim strGreaterthanFlight As String =
+                $"Select COUNT(*)
+                AS intFlightID
+                FROM TFlightPassengers
+                intFlightID = " & intFlightID & "HAVING COUNT(intPassengerID) >= 8"
+
+
+        Dim TotalMiles As String =
+            $"SELECT *
+            FROM TFlights
+            WHERE intMilesFlown >= 750"
 
 
         Dim strMIA As String =
@@ -63,7 +89,11 @@ Public Class frmAddCustomerFlight
             FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
             WHERE TP.intPlaneTypeID = 2"
 
-
+        Dim strFlightCount As String =
+            $"Select COUNT(*)
+            AS intPassengerID
+            from TFlightPassengers
+            Where intpassengerid = " & intCustomerID
 
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
