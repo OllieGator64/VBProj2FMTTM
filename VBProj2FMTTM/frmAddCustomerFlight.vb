@@ -34,21 +34,38 @@ Public Class frmAddCustomerFlight
         strSeat = txtSeat.Text
         dblFullPrice = 250.0
 
+        Dim intTotalMiles As Integer
 
-        Dim strTotalMiles As String =
-            $"SELECT *
-            FROM TFlights
-            WHERE intMilesFlown >= 750"
-
-        'Dim intTotalMiles As Integer = Convert.ToInt32(strTotalMiles)
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "SELECT intMilesFlown FROM TFlights WHERE " & intFlightID
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intTotalMiles = reader.GetInt32(0)
+                End Using
+            End Using
+        End Using
 
         Dim strFlightAmount As String =
                 $"Select COUNT(*)
                 AS intFlightID
                 FROM TFlightPassengers
-                intFlightID = " & intFlightID
+                WHERE intFlightID = " & intFlightID
 
-        'Dim intFlightAmount As Integer = Convert.ToInt32(strFlightAmount)
+        Dim intFlightAmount As Integer
+
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "Select COUNT(*) AS intFlightID FROM TFlightPassengers WHERE intFlightID = " & intFlightID
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intFlightAmount = reader.GetInt32(0)
+                End Using
+            End Using
+        End Using
+
 
         Dim strMIA As String =
             $"SELECT *
@@ -70,23 +87,34 @@ Public Class frmAddCustomerFlight
             FROM  TFlightPassengers as TFP JOIN TFlights as TF JOIN TPlanes as TP
             WHERE TP.intPlaneTypeID = 2"
 
-        'Dim strFlightCount As String =
-        '$"Select COUNT(*)
-        'AS intPassengerID
-        'from TFlightPassengers
-        'Where intpassengerid = " & intCustomerID
+        Dim strFlightCount As String =
+        $"Select COUNT(*)
+        AS intPassengerID
+        from TFlightPassengers
+        Where intpassengerid = " & intCustomerID
 
-        'Dim intFlightCount As Integer = Convert.ToInt32(strFlightCount)
+        Dim intFlightCount As Integer
 
-        'If intTotalMiles >= 750 Then
-        'dblFullPrice = dblFullPrice + 50
-        'End If
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strKeyQuery As String = "Select COUNT(*) AS intPassengerID from TFlightPassengers WHERE intPassengerID = " & intCustomerID
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intFlightCount = reader.GetInt32(0)
+                End Using
+            End Using
+        End Using
 
-        'If intFlightAmount >= 8 Then
-        'dblFullPrice += 100
-        'ElseIf intFlightAmount <= 4 Then
-        'dblFullPrice -= 50
-        'End If
+        If intTotalMiles >= 750 Then
+            dblFullPrice = dblFullPrice + 50
+        End If
+
+        If intFlightAmount >= 8 Then
+            dblFullPrice += 100
+        ElseIf intFlightAmount <= 4 Then
+            dblFullPrice -= 50
+        End If
 
 
         If radReserved.Checked Then
@@ -103,13 +131,13 @@ Public Class frmAddCustomerFlight
             dblFullPrice = dblFullPrice
         End If
 
-        'If intFlightCount >= 10 Then
-        '    dblpercent = dblFullPrice * 0.2
-        '    dblFullPrice -= dblpercent
-        'ElseIf intFlightCount >= 5 Then
-        '    dblpercent = dblFullPrice * 0.1
-        '    dblFullPrice -= dblpercent
-        'End If
+        If intFlightCount >= 10 Then
+            dblpercent = dblFullPrice * 0.2
+            dblFullPrice -= dblpercent
+        ElseIf intFlightCount >= 5 Then
+            dblpercent = dblFullPrice * 0.1
+            dblFullPrice -= dblpercent
+        End If
 
 
         Using conn As New SQLiteConnection(connectionString)
